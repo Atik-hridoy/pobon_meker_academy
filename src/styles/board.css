@@ -1,0 +1,20 @@
+/* Circuit board — quiet lab, subtle dot grid, copper wire */
+.board-layout{display:grid;grid-template-columns:180px 1fr;gap:16px}
+.board-tools,.board-workspace{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);overflow:hidden;box-shadow:var(--shadow-1)}
+.board-tools{padding:14px;display:flex;flex-direction:column;gap:5px}
+.board-tools h3{font-size:14px;margin:6px 0 2px}
+.board-tools button{text-align:left;display:flex;align-items:center;gap:8px;padding:9px 11px;border:0;background:transparent;color:var(--ink-soft);font-weight:500;font-size:14px;border-radius:var(--radius);transition:background .14s,color .14s}
+.board-tools button:hover{background:var(--surface);color:var(--ink)}
+.board-tools button.selected{background:var(--copper-soft);color:var(--copper-deep);font-weight:600}
+.board-tools button span{min-width:45px;font-family:monospace;color:var(--faint);font-size:12px}
+.board-tools button.selected span{color:var(--copper-deep);font-weight:700}
+.board-tools hr{width:100%;border:0;border-top:1px solid var(--line)}
+.board-toolbar{display:flex;justify-content:space-between;padding:16px;gap:10px;font-size:13px}
+.board-toolbar span{color:var(--muted)}
+.board-canvas{height:460px;background-color:var(--surface);background-image:radial-gradient(#B9C4CE 1px,transparent 1px);background-size:20px 20px;position:relative;overflow:hidden;touch-action:none}
+.board-hint{pointer-events:none;position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:14px}
+.board-part{position:absolute;z-index:2;cursor:grab;display:grid;place-items:center;width:105px;height:65px;background:var(--white);border:1px solid var(--line-strong);box-shadow:var(--shadow-2);touch-action:none;user-select:none;color:var(--copper-deep);border-radius:var(--radius)}
+.board-part strong{font-size:20px;font-family:monospace}
+.board-part small{font-size:11px;color:var(--muted)}
+.wire{position:absolute;transform-origin:0 50%;height:2px;background:var(--copper);pointer-events:none;z-index:3}
+.wire-start{position:absolute;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:var(--copper);pointer-events:none;z-index:4}

@@ -1,0 +1,15 @@
+/* Site chrome — white bar, hairline rule, copper underline */
+.header{background:var(--white);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.brand-icon{display:block;width:48px;height:48px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}
+.brand small{display:block;letter-spacing:.18em;font-size:8px;margin-top:4px;color:var(--faint);text-transform:uppercase;font-weight:600}
+.brand-accent{color:var(--copper)}
+.header nav{display:flex;gap:26px}
+.header nav a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;position:relative;padding:4px 0}
+.header nav a:hover{color:var(--ink)}
+.header nav a.active{color:var(--ink);font-weight:600}
+.header nav .active:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--copper);border-radius:1px}
+.header-actions{display:flex;align-items:center;gap:18px}
+.instructor-link{font-size:14px;font-weight:500;color:var(--ink-soft)}
+.instructor-link:hover{color:var(--copper)}

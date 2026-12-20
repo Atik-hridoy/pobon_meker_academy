@@ -1,0 +1,8 @@
+import React,{useMemo,useState} from 'react';
+import {PageHeading,Status,Empty} from '../portal/PortalUI.jsx';
+import CourseArt from '../../components/CourseArt.jsx';
+export default function ManageCourses({academy:a}){
+ const [query,setQuery]=useState(''),[filter,setFilter]=useState('all');
+ const courses=useMemo(()=>a.courses.filter(c=>(filter==='all'||c.status===filter)&&c.title.toLowerCase().includes(query.toLowerCase())),[a.courses,query,filter]);
+ return <><PageHeading title="Manage courses" description="Create, edit and publish your training content."><a className="button" href="#/instructor/courses/new">+ Create course</a></PageHeading><div className="portal-panel"><div className="manage-filters"><input className="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search courses" aria-label="Search managed courses"/><select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Course status"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></div>{courses.map(c=><div key={c.id} className="course-manage-row"><div className="manage-thumb"><CourseArt design={c.design}/></div><div className="manage-title"><strong>{c.title}</strong><small>{c.category} · {c.lessons} lessons</small></div><Status status={c.status}/><div className="action-group"><a className="secondary-button" href={'#/instructor/courses/edit/'+c.id}>Edit</a><button className="secondary-button" onClick={()=>a.toggleCourse(c.id)}>{c.status==='published'?'Unpublish':'Publish'}</button></div></div>)}{!courses.length&&<Empty title="No matching courses"/>}</div></>
+}

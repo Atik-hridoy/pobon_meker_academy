@@ -1,0 +1,339 @@
+/* Welcome landing — quiet-precision system: calm video hero, white sign section, deep-pine tail */
+.welcome{
+ position:relative;
+ min-height:100vh;
+ min-height:100dvh;
+ overflow-x:hidden;
+ background:var(--surface);
+ color:var(--ink);
+}
+.welcome-media{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ z-index:0;
+}
+.welcome-media-parallax{
+ position:absolute;
+ inset:0;
+ will-change:transform;
+}
+.welcome-media-bg{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ filter:saturate(.85) contrast(1.05);
+}
+.welcome-scrim{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(180deg, rgba(245,247,249,.88) 0%, rgba(245,247,249,.74) 50%, rgba(245,247,249,.95) 100%);
+}
+
+/* entrance animations */
+.welcome-enter{
+ opacity:0;
+ animation:welcome-slide .8s cubic-bezier(.16,1,0.3,1) both;
+}
+@keyframes welcome-slide{
+ from{opacity:0;transform:translateY(24px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.welcome-frame{
+ position:relative;
+ z-index:1;
+ width:min(1192px,92%);
+ margin:0 auto;
+ padding:72px 0 56px;
+ display:flex;
+ flex-direction:column;
+ gap:64px;
+}
+.welcome-hero-frame{min-height:100dvh;justify-content:center}
+
+.welcome-brand a{
+ padding:8px 0;
+ border-bottom:1px solid var(--line-strong);
+ align-self:flex-start;
+}
+
+.welcome-content{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ text-align:left;
+ gap:24px;
+ max-width:800px;
+}
+.welcome-content .hero-category{
+ font-weight:600;
+ letter-spacing:.04em;
+ font-size:12.5px;
+ color:var(--copper-deep);
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.welcome-content .hero-category span{
+ width:28px;
+ height:1px;
+ background:var(--copper);
+}
+.welcome-content h1{
+ font-size:clamp(44px,6.5vw,80px);
+ line-height:1.02;
+ letter-spacing:-.03em;
+ font-weight:700;
+ color:var(--ink);
+}
+.welcome-content h1 em{
+ color:var(--copper);
+ font-style:normal;
+ display:block;
+}
+.welcome-bn{
+ font-family:"Hind Siliguri",sans-serif;
+ font-size:clamp(19px,2.4vw,24px);
+ font-weight:500;
+ color:var(--pine-deep);
+ border-left:2px solid var(--copper);
+ padding-left:20px;
+}
+.welcome-copy{
+ max-width:48ch;
+ color:var(--muted);
+ font-size:16.5px;
+ line-height:1.6;
+}
+
+/* scroll cue */
+.scroll-cue{margin-top:18px}
+.scroll-cue a{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ color:var(--ink-soft);
+ font-weight:500;
+ font-size:13px;
+ transition:color .2s;
+}
+.scroll-cue a i{
+ font-style:normal;
+ font-size:18px;
+ border:1px solid var(--line-strong);
+ border-radius:50%;
+ width:38px;height:38px;
+ display:grid;place-items:center;
+ background:rgba(255,255,255,.7);
+ animation:cue-bounce 2s ease-in-out infinite;
+}
+.scroll-cue a:hover{color:var(--copper-deep)}
+.scroll-cue a:hover i{border-color:var(--copper);color:var(--copper-deep)}
+@keyframes cue-bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(6px)}
+}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,0.3,1);transition-delay:var(--rv-delay,0ms)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* sign section */
+.welcome-sign{
+ position:relative;
+ z-index:1;
+ background:var(--white);
+ border-top:1px solid var(--line);
+ padding:104px 0 96px;
+}
+.sign-shade{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(720px 320px at 82% 0%, var(--copper-soft), transparent 70%);
+}
+.sign-frame{
+ position:relative;
+ width:min(1192px,92%);
+ margin:0 auto;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 470px;
+ gap:72px;
+ align-items:start;
+}
+.sign-pitch h2{
+ font-size:clamp(28px,3.4vw,42px);
+ line-height:1.06;
+ letter-spacing:-.03em;
+ margin-bottom:14px;
+ color:var(--ink);
+}
+.sign-pitch h2 em{color:var(--copper);font-style:normal}
+.sign-pitch>p[lang="bn"]{
+ font-family:"Hind Siliguri",sans-serif;
+ font-size:20px;
+ font-weight:500;
+ color:var(--pine-deep);
+ margin-bottom:18px;
+}
+.sign-eyebrow{
+ font-weight:600;
+ letter-spacing:.04em;
+ font-size:12px;
+ color:var(--copper-deep);
+ margin-bottom:14px;
+}
+.sign-copy{font-size:15px;line-height:1.65;margin-bottom:8px;max-width:44ch;color:var(--muted)}
+.sign-features{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sign-features li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--ink-soft)}
+.sign-features i{
+ font-style:normal;
+ font-size:14px;
+ font-weight:700;
+ color:var(--copper-deep);
+}
+
+/* sign card */
+.sign-card{
+ background:var(--white);
+ border:1px solid var(--line-strong);
+ border-radius:var(--radius);
+ padding:34px;
+ box-shadow:var(--shadow-2);
+}
+.sign-tabs{
+ display:flex;
+ background:var(--surface);
+ border-radius:999px;
+ padding:3px;
+ margin-bottom:26px;
+}
+.sign-tabs>button{
+ flex:1;
+ padding:10px 0;
+ font-size:13.5px;
+ font-weight:600;
+ color:var(--muted);
+ border-radius:999px;
+ background:transparent;
+ transition:background .15s,color .15s;
+}
+.sign-tabs>button.active{
+ background:var(--white);
+ color:var(--ink);
+ box-shadow:var(--shadow-1);
+}
+.sign-tab-slide{display:none}
+
+.sign-roles{display:flex;gap:10px;margin-bottom:24px}
+.sign-roles button{
+ flex:1;
+ padding:13px 12px;
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ background:var(--white);
+ font-size:13px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ transition:border-color .15s,background .15s;
+}
+.sign-roles button:hover{border-color:var(--line-strong)}
+.sign-roles button.active{
+ border-color:var(--pine);
+ background:var(--copper-soft);
+}
+.sign-roles button strong{display:block;font-size:13px;font-weight:600;color:var(--ink);text-align:left}
+.sign-roles button small{display:block;font-size:11.5px;color:var(--muted);text-align:left}
+.role-icon{
+ width:26px;height:26px;
+ border-radius:50%;
+ background:var(--pine);
+ color:var(--white);
+ font-size:10px;
+ font-weight:700;
+ display:grid;place-items:center;
+ flex-shrink:0;
+}
+.role-icon.pm{font-size:9px}
+
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field>span{font-weight:500;font-size:13px;color:var(--ink-soft)}
+.field>span em{font-style:normal;color:var(--faint);font-size:12px;margin-left:6px}
+.field input{
+ padding:12px 14px;
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ background:var(--white);
+ color:var(--ink);
+ font-size:14px;
+ transition:border-color .15s,box-shadow .15s;
+}
+.field input::placeholder{color:var(--faint)}
+.field input:focus{outline:0;border-color:var(--copper);box-shadow:0 0 0 3px rgba(168,94,43,.12)}
+
+.sign-submit{
+ width:100%;
+ padding:13px;
+ background:var(--ink);
+ color:var(--white);
+ font-size:13.5px;
+ font-weight:600;
+ letter-spacing:0;
+ border:0;
+ border-radius:var(--radius);
+ transition:background .15s;
+}
+.sign-submit:hover{background:var(--pine)}
+.sign-submit:disabled{opacity:.75}
+.sign-status{margin:12px 0 0;font-size:13px;color:var(--copper-deep);text-align:center}
+.sign-alt{margin-top:20px;text-align:center}
+
+.fineprint{font-size:11.5px;color:var(--faint);margin:16px 0 0}
+
+/* tail */
+.welcome-tail{
+ position:relative;
+ z-index:1;
+ background:var(--pine-deep);
+ padding:52px 0;
+}
+.tail-frame{padding:0;gap:26px}
+.welcome-foot{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px;
+ flex-wrap:wrap;
+}
+.welcome-foot .button{
+ background:transparent;
+ border:1px solid rgba(255,255,255,.35);
+ color:var(--white);
+}
+.welcome-foot .button:hover{background:var(--white);color:var(--pine-deep);border-color:var(--white)}
+.text-link.light{color:var(--pine-mint)}
+.text-link.light:hover{color:var(--white)}
+.welcome-tail .fineprint{color:rgba(198,227,217,.55);margin:0}
+
+@media (prefers-reduced-motion:reduce){
+ .welcome-enter{animation:none;opacity:1}
+ .scroll-cue a i{animation:none}
+ .reveal{transition:none;opacity:1;transform:none}
+}
+
+@media (max-width:1000px){
+ .sign-frame{grid-template-columns:1fr;gap:48px}
+ .sign-card{padding:28px}
+ .welcome-sign{padding:80px 0}
+}
+@media (max-width:640px){
+ .welcome-content h1{font-size:40px}
+ .sign-features{grid-template-columns:1fr}
+ .sign-roles{flex-direction:column}
+ .welcome-sign{padding:64px 0}
+ .welcome-frame{padding:56px 0 44px;gap:48px}
+}
