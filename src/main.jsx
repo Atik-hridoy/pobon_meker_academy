@@ -18,5 +18,4 @@ import './styles/responsive.css';
 import './styles/portal.css';
 import './styles/identity.css';
 import './styles/studio.css';
-import './styles/welcome.css';
 createRoot(document.getElementById('root')).render(<App/>);
