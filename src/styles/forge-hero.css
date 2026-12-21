@@ -1,491 +1,558 @@
-/* Forge Hero — Pabon Maker Academy (unslop pass) */
+/* Kaggle-style hero + auth — Pabon Maker Academy */
 
 :root {
-  --fm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kg-ink: #21242c;
+  --kg-ink-soft: #4c4f58;
+  --kg-ink-faint: #8f94a0;
+  --kg-line: #e6e8ee;
+  --kg-line-strong: #d5d8e0;
+  --kg-canvas: #ffffff;
+  --kg-canvas-soft: #fafbfc;
+  --kg-accent-soft: #fdf1d9;
+  --kg-radius: 12px;
 }
 
-.forge-hero {
-  position: relative;
-  background-color: #161513;
-  color: #efe9de;
-  min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
+.kaggle-hero {
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  color: var(--kg-ink);
+  background: var(--kg-canvas);
+  color-scheme: light;
   overflow: hidden;
-  padding: 0 40px;
 }
 
-.forge-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1400px;
+.kaggle-container {
+  max-width: 1180px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  padding: 0 40px;
 }
 
 /* ---------- Nav ---------- */
 
-.forge-nav {
+.kaggle-nav {
+  border-bottom: 1px solid var(--kg-line);
+}
+
+.kaggle-nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 96px;
-  border-bottom: 1px solid rgba(239, 233, 222, 0.08);
+  height: 64px;
 }
 
-.forge-brand {
+.kaggle-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  font-size: 15px;
   font-weight: 500;
-  font-size: 18px;
   letter-spacing: -0.01em;
-  color: #efe9de;
+  color: var(--kg-ink);
+  text-decoration: none;
+  min-width: 0;
 }
 
-.forge-logo {
-  width: 36px;
-  height: 36px;
+.kaggle-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
-.forge-menu {
+.kaggle-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
 }
 
-.forge-menu a {
-  color: #aaa398;
+.kaggle-menu a {
+  color: var(--kg-ink-soft);
   text-decoration: none;
-  font-size: 15px;
-  transition: color 150ms var(--fm-ease);
+  font-size: 14px;
+  font-weight: 450;
+  transition: color 150ms var(--kg-ease);
 }
 
-.forge-menu a:hover {
-  color: #efe9de;
+.kaggle-menu a:hover {
+  color: var(--kg-ink);
 }
 
-.forge-cta {
-  background: #A85E2B;
-  color: #F7F4EE;
+.kaggle-menu a:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.kaggle-signin {
+  color: var(--kg-ink) !important;
+  font-weight: 500;
+}
+
+.kaggle-cta {
+  background: var(--kg-ink);
+  color: #fff;
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
   font-weight: 500;
-  cursor: pointer;
-  transition: background-color 150ms var(--fm-ease);
-}
-
-.forge-cta:hover {
-  background: #C06B38;
-}
-
-/* ---------- Main grid ---------- */
-
-.forge-main {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 64px;
-  align-items: center;
-  flex: 1;
-  padding: 64px 0;
-}
-
-.forge-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 64px;
-}
-
-.forge-title {
-  color: #efe9de;
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 24px;
-}
-
-.forge-subtext {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #aaa398;
-  margin-bottom: 40px;
-  max-width: 480px;
-}
-
-.forge-actions {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.forge-button {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.forge-button.primary {
-  background: #A85E2B;
-  color: #F7F4EE;
-  transition: background-color 150ms var(--fm-ease);
-}
-
-.forge-button.primary:hover {
-  background: #C06B38;
-}
-
-.forge-button.secondary {
-  background: #1c1a18;
-  color: #efe9de;
-  border: 1px solid rgba(239, 233, 222, 0.12);
-  transition: background-color 150ms var(--fm-ease);
-}
-
-.forge-button.secondary:hover {
-  background: #262421;
-}
-
-.forge-trust {
-  font-size: 13px;
-  color: #8a847a;
-}
-
-/* ---------- Path picker ---------- */
-
-.forge-picker label {
-  display: block;
-  font-size: 13px;
-  color: #8a847a;
-  margin-bottom: 12px;
-}
-
-.forge-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.forge-tab {
-  background: transparent;
-  border: 1px solid rgba(239, 233, 222, 0.14);
-  color: #aaa398;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 400;
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 150ms var(--fm-ease), border-color 150ms var(--fm-ease), color 150ms var(--fm-ease);
+  transition: opacity 150ms var(--kg-ease);
 }
 
-.forge-tab:hover {
-  background: #1c1a18;
-  border-color: rgba(239, 233, 222, 0.28);
-  color: #efe9de;
+.kaggle-cta:hover {
+  opacity: 0.85;
 }
 
-.forge-tab.active {
-  background: #262421;
-  border-color: rgba(239, 233, 222, 0.28);
-  color: #efe9de;
+.kaggle-cta:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 3px;
 }
 
-/* ---------- Board (the moment) ---------- */
+/* ---------- Hero main ---------- */
 
-.forge-board-frame {
-  position: relative;
-  background: #1c1a18;
-  border: 1px solid rgba(239, 233, 222, 0.08);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+.kaggle-main {
+  padding: 72px 0 56px;
 }
 
-.forge-board {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: #12110f;
-}
-
-.forge-board-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.92) contrast(1.04);
-}
-
-/* ---------- Auth section (light, warm) ---------- */
-
-.hirael-auth {
-  background: #f7f4ee;
-  color: #1f1b16;
-  padding: 96px 0;
-  border-top: 1px solid rgba(31, 27, 22, 0.08);
-}
-
-.hirael-container {
-  max-width: 1200px;
+.kaggle-hero-copy {
+  max-width: 640px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  padding: 0 40px;
+  text-align: center;
 }
 
-.hirael-left {
+.kaggle-eyebrow {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kg-ink-faint);
+  margin-bottom: 18px;
+}
+
+.kaggle-title {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  color: var(--kg-ink);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.kaggle-desc {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--kg-ink-soft);
+  max-width: 520px;
+  margin: 0 auto 32px;
+  text-wrap: pretty;
+}
+
+.kaggle-actions {
   display: flex;
-  flex-direction: column;
+  gap: 12px;
   justify-content: center;
 }
 
-.hirael-tag {
-  display: block;
-  font-size: 13px;
+.kaggle-btn-pill,
+.kaggle-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 500;
-  color: #A85E2B;
-  margin-bottom: 24px;
+  text-decoration: none;
+  transition: background-color 150ms var(--kg-ease), border-color 150ms var(--kg-ease);
 }
 
-.hirael-quote h2 {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(32px, 3.2vw, 42px);
-  line-height: 1.2;
+.kaggle-btn-pill {
+  background: var(--kg-ink);
+  color: #fff;
+}
+
+.kaggle-btn-pill:hover {
+  background: #333743;
+}
+
+.kaggle-btn-ghost {
+  background: #fff;
+  color: var(--kg-ink);
+  border: 1px solid var(--kg-line-strong);
+}
+
+.kaggle-btn-ghost:hover {
+  border-color: var(--kg-ink);
+}
+
+.kaggle-btn-pill:focus-visible,
+.kaggle-btn-ghost:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Illustration strip ---------- */
+
+.kaggle-visual-strip {
+  margin-top: 56px;
+}
+
+.kaggle-illustration {
+  position: relative;
+  border: 1px solid var(--kg-line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.kaggle-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kaggle-floating-card {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--kg-line);
+  border-radius: var(--kg-radius);
+  box-shadow: 0 16px 40px rgba(33, 36, 44, 0.14);
+  padding: 14px 18px;
+  min-width: 220px;
+}
+
+.kaggle-card-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--kg-accent-soft);
+  color: #b45309;
+}
+
+.kaggle-floating-card strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--kg-ink);
+  margin-bottom: 2px;
+}
+
+.kaggle-floating-card span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--kg-ink-soft);
+}
+
+/* ---------- Auth section ---------- */
+
+.kaggle-auth {
+  background: var(--kg-canvas-soft);
+  border-top: 1px solid var(--kg-line);
+  padding: 88px 0;
+}
+
+.kaggle-auth-card {
+  background: #fff;
+  border: 1px solid var(--kg-line);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 1px 2px rgba(33, 36, 44, 0.04);
+}
+
+.kaggle-auth-header h2 {
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #1f1b16;
-  margin-bottom: 16px;
+  color: var(--kg-ink);
+  margin-bottom: 6px;
 }
 
-.hirael-bn {
-  font-family: 'Hind Siliguri', sans-serif;
-  font-size: 18px;
-  color: #5e554a;
-  margin-bottom: 40px;
+.kaggle-auth-header p {
+  font-size: 14px;
+  color: var(--kg-ink-soft);
+  margin-bottom: 28px;
 }
 
-.hirael-stats {
+.kaggle-tabs {
   display: flex;
-  gap: 40px;
-  border-top: 1px solid rgba(31, 27, 22, 0.12);
-  padding-top: 40px;
+  gap: 28px;
+  border-bottom: 1px solid var(--kg-line);
+  margin-bottom: 28px;
 }
 
-.hirael-stats strong {
-  display: block;
-  font-size: 32px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: #1f1b16;
-}
-
-.hirael-stats span {
-  font-size: 13px;
-  color: #7b7266;
-}
-
-.hirael-right {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.hirael-form-box {
-  width: 100%;
-  max-width: 440px;
-  background: #fdfbf7;
-  border: 1px solid rgba(31, 27, 22, 0.08);
-  padding: 40px;
-  border-radius: 16px;
-}
-
-.hirael-tabs {
-  display: flex;
-  gap: 24px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid rgba(31, 27, 22, 0.1);
-}
-
-.hirael-tabs button {
+.kaggle-tabs button {
   background: none;
   border: none;
-  font-size: 15px;
-  font-weight: 400;
   font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--kg-ink-faint);
   padding-bottom: 12px;
-  color: #7b7266;
   cursor: pointer;
   position: relative;
-  transition: color 150ms var(--fm-ease);
+  transition: color 150ms var(--kg-ease);
 }
 
-.hirael-tabs button.active {
-  color: #1f1b16;
+.kaggle-tabs button:hover {
+  color: var(--kg-ink);
+}
+
+.kaggle-tabs button:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.kaggle-tabs button.active {
+  color: var(--kg-ink);
   font-weight: 500;
 }
 
-.hirael-tabs button.active::after {
+.kaggle-tabs button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
   left: 0;
   width: 100%;
   height: 2px;
-  background: #A85E2B;
+  background: var(--kg-ink);
 }
 
-.hirael-roles {
+.kaggle-roles {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .role-btn {
   display: flex;
   flex-direction: column;
-  padding: 12px 16px;
-  border: 1px solid rgba(31, 27, 22, 0.12);
-  border-radius: 8px;
-  background: #fdfbf7;
+  padding: 12px 14px;
+  border: 1px solid var(--kg-line);
+  border-radius: var(--kg-radius);
+  background: #fff;
   font-family: inherit;
   cursor: pointer;
   text-align: left;
-  transition: background-color 150ms var(--fm-ease), border-color 150ms var(--fm-ease);
+  transition: border-color 150ms var(--kg-ease), background-color 150ms var(--kg-ease);
+}
+
+.role-btn:hover {
+  border-color: var(--kg-line-strong);
+}
+
+.role-btn:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 2px;
 }
 
 .role-btn strong {
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 4px;
-  color: #1f1b16;
+  color: var(--kg-ink);
+  margin-bottom: 2px;
 }
 
 .role-btn span {
   font-size: 12px;
-  color: #7b7266;
+  color: var(--kg-ink-faint);
 }
 
 .role-btn.active {
-  border-color: #A85E2B;
-  background: rgba(168, 94, 43, 0.06);
+  border-color: var(--kg-ink);
+  background: var(--kg-ink);
 }
 
-.hirael-field {
-  margin-bottom: 20px;
+.role-btn.active strong {
+  color: #fff;
 }
 
-.hirael-field label {
+.role-btn.active span {
+  color: #c5c8d1;
+}
+
+.kaggle-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.kaggle-field {
+  margin-bottom: 18px;
+}
+
+.kaggle-field label {
   display: block;
   font-size: 13px;
-  color: #5e554a;
-  margin-bottom: 8px;
+  font-weight: 450;
+  color: var(--kg-ink-soft);
+  margin-bottom: 7px;
 }
 
-.hirael-field input {
+.kaggle-field input {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid rgba(31, 27, 22, 0.12);
-  border-radius: 8px;
-  font-size: 15px;
+  padding: 11px 14px;
+  border: 1px solid var(--kg-line-strong);
+  border-radius: 10px;
+  font-size: 14px;
   font-family: inherit;
   background: #fff;
-  transition: border-color 150ms var(--fm-ease);
+  color: var(--kg-ink);
+  transition: border-color 150ms var(--kg-ease), box-shadow 150ms var(--kg-ease);
 }
 
-.hirael-field input:focus {
+.kaggle-field input:focus {
   outline: none;
-  border-color: #A85E2B;
+  border-color: var(--kg-ink);
+  box-shadow: 0 0 0 3px rgba(33, 36, 44, 0.1);
 }
 
-.hirael-submit {
+.kaggle-submit {
   width: 100%;
-  background: #1f1b16;
-  color: #F7F4EE;
+  min-height: 46px;
+  background: var(--kg-ink);
+  color: #fff;
   border: none;
-  padding: 14px;
-  border-radius: 8px;
-  font-weight: 500;
-  font-size: 15px;
+  border-radius: 999px;
   font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
-  margin-top: 12px;
-  transition: background-color 150ms var(--fm-ease);
+  margin-top: 8px;
+  transition: opacity 150ms var(--kg-ease);
 }
 
-.hirael-submit:hover {
-  background: #0f0e0c;
+.kaggle-submit:hover {
+  opacity: 0.9;
 }
 
-.hirael-alt {
-  margin-top: 24px;
+.kaggle-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.kaggle-submit:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 3px;
+}
+
+.kaggle-alt {
+  margin-top: 22px;
   text-align: center;
 }
 
-.hirael-alt button {
+.kaggle-alt button {
   background: none;
   border: none;
-  color: #A85E2B;
-  font-size: 13px;
-  font-weight: 400;
   font-family: inherit;
+  font-size: 13px;
+  color: var(--kg-ink-soft);
   cursor: pointer;
-  text-decoration: none;
-  transition: color 150ms var(--fm-ease);
+  transition: color 150ms var(--kg-ease);
 }
 
-.hirael-alt button:hover {
+.kaggle-alt button:hover {
+  color: var(--kg-ink);
   text-decoration: underline;
 }
 
-.hirael-footer-note {
-  font-size: 12px;
-  color: #7b7266;
-  text-align: center;
-  margin-top: 32px;
+.kaggle-alt button:focus-visible {
+  outline: 2px solid var(--kg-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
-.forge-tail {
-  background: #12110f;
-  color: #8a847a;
-  padding: 40px 0;
-  font-size: 12px;
+/* ---------- Footer ---------- */
+
+.kaggle-tail {
+  background: #fff;
+  border-top: 1px solid var(--kg-line);
+  padding: 36px 0;
+}
+
+.kaggle-tail p {
+  font-size: 12.5px;
+  color: var(--kg-ink-faint);
   text-align: center;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
-  .forge-main {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .kaggle-container {
+    padding: 0 24px;
   }
-  .forge-content {
-    gap: 40px;
+
+  .kaggle-nav-inner {
+    height: 56px;
   }
-  .forge-hero {
-    padding: 0 20px;
+
+  .kaggle-menu {
+    gap: 14px;
   }
-  .hirael-container {
-    grid-template-columns: 1fr;
-    gap: 60px;
+
+  .kaggle-menu a {
+    display: none;
   }
-  .forge-brand {
-    font-size: 16px;
+
+  .kaggle-signin {
+    display: inline-block !important;
+  }
+
+  .kaggle-brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .forge-menu {
-    gap: 16px;
+
+  .kaggle-cta {
+    padding: 8px 14px;
+    font-size: 12px;
   }
-  .forge-menu a {
-    display: none;
+
+  .kaggle-main {
+    padding: 48px 0 40px;
+  }
+
+  .kaggle-floating-card {
+    left: 16px;
+    bottom: 16px;
+    min-width: 0;
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 600px) {
+  .kaggle-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kaggle-auth-card {
+    padding: 28px 22px;
+  }
+
+  .kaggle-roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaggle-hero *,
+  .kaggle-auth * {
+    transition: none !important;
+    animation: none !important;
   }
 }
