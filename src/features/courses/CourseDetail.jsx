@@ -14,19 +14,17 @@ export default function CourseDetail({course, enrolled, onEnroll, catalogueLink 
         <div>
           <div className="pill">{course.level}</div>
           <h1>{course.bn || course.title}</h1>
-          <h2 className="subtitle">{course.title}</h2>
+          <div className="detail-subtitle">{course.title}</div>
           <p>{course.description}</p>
           <div className="detail-facts">
             <span>▤ {course.lessons} lessons planned</span>
             <span>● Practical training</span>
           </div>
-          <h2>Course curriculum</h2>
+          <h2>Curriculum</h2>
           <div className="lesson-list">
             {course.topics.map((t, i) => (
               <div key={t}>
-                <span className="lesson-number">
-                  {String(i + 1).padStart(2, '0')}
-                </span>{t}
+                <span>{String(i + 1).padStart(2, '0')}</span>{t}
               </div>
             ))}
           </div>
