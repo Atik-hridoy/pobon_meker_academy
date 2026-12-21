@@ -33,6 +33,8 @@ export default function PortalRoutes({route,academy:a}){
  else if(route==='student/learning')page=<MyCourses academy={a}/>;
  else if(route.startsWith('student/learn/'))page=<LearningView key={route} course={a.courses.find(c=>c.id===id)} academy={a}/>;
  else if(route==='student/live')page=<StudentLive academy={a}/>;
- else page=<StudentOverview academy={a}/>;
+ else if(route==='dashboard')page=<StudentOverview academy={a}/>;
+ else if(route.startsWith('student/'))page=<StudentOverview academy={a}/>;
+ else page=<InstructorOverview academy={a}/>;
  return <PortalShell role={role} route={route}>{page}</PortalShell>
 }
